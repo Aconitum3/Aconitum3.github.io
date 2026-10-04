@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="とり">
-<meta name="dcterms.date" content="2026-09-27">
+<meta name="dcterms.date" content="2026-10-04">
 
 <title>An introduction to optimization on smooth manifolds: Chapter 6.4 Riemannian trust regions</title>
 <style>
@@ -29647,7 +29647,7 @@ color: #556056;
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">September 27, 2026</p>
+      <p class="date">October 4, 2026</p>
     </div>
   </div>
   
@@ -29759,7 +29759,7 @@ m_{k}(s)\coloneqq f(x_k)+\ang{\grad f(x_k),s}_{x_k}+\frac12\ang{H_{k}(s),s}_{x_k
 \underset{s\in\T_{x_k}\M}{\arg\min}\,m_{k}(s)\enspace\text{subject to}\enspace \norm{s}_{x_k}\leq\Delta_{k}.
   \]</span></li>
 <li>改善量の比 <span class="math inline">\(\rho_k\)</span> を計算する： <span class="math display">\[
-\rho_k\coloneqq\frac{f(x_k)-f(\Ret_{x_k}(s_k))}{m_{x_k}(0)-m_{x_k}(s_k)}.
+\rho_k\coloneqq\frac{f(x_k)-f(\Ret_{x_k}(s_k))}{m_{k}(0)-m_{k}(s_k)}.
   \]</span></li>
 <li><span class="math inline">\(x_{k+1}\)</span> を更新する： <span class="math display">\[
 x_{k+1}\coloneqq\begin{cases}
@@ -30212,19 +30212,6 @@ x_{k+1}\coloneqq\begin{cases}
 </section>
 <section id="requirements-on-solving-the-subproblem" class="level1">
 <h1>6.4.2 Requirements on solving the subproblem</h1>
-<div class="callout callout-style-default callout-caution callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Caution
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>この節の補題は演習問題になっている．いったん証明は保留にして，時間が余れば証明する．</p>
-</div>
-</div>
 <p><a href="#cnj-A6.3" class="quarto-xref">Assumption 3</a>, <a href="#cnj-A6.4" class="quarto-xref">Assumption 4</a> はモデルに対する十分な降下を要請している．1次の最適性条件だけに興味があるなら，<a href="#cnj-A6.4" class="quarto-xref">Assumption 4</a> は不要．</p>
 <div id="cnj-A6.3" class="theorem conjecture">
 <p><span class="theorem-title"><strong>Assumption 3 (A 6.3)</strong></span> 定数 <span class="math inline">\(c_2&gt;0\)</span> が存在して， <span class="math inline">\(\norm{\grad f(x_k)}_{x_k}&gt;\eps_g\)</span> を満たすすべての <span class="math inline">\(k\)</span> について， <span class="math display">\[
@@ -30249,6 +30236,33 @@ s_k^C\in \underset{s\in\T_{x_k}\M}{\arg\min}\,m_k(s)
 <li>Cauchy 点を <span class="math inline">\(s_k\)</span> とすると，<a href="#cnj-A6.3" class="quarto-xref">Assumption 3</a> は <span class="math inline">\(c_2=1/2\)</span> で満たされる．</li>
 </ol>
 </div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><span class="math inline">\((1)\)</span>:</p>
+<p><span class="math display">\[
+m_k(-tg_k)=f(x_k)-t\norm{g_k}_{x_k}^2+\frac12\ang{H_k(g_k),g_k}t^2
+\]</span></p>
+<p>は <span class="math inline">\(t\)</span> に関する二次関数．<span class="math inline">\(t\in[0,\Delta_k/\norm{g_k}_{x_k}]\)</span> の範囲で最小解を探すと <span class="math inline">\(t_k\)</span> が得られる．</p>
+<p><span class="math inline">\((2)\)</span>:</p>
+<p><span class="math inline">\(\ang{g_k,H_k(g_k)}&gt;0\)</span> の場合：</p>
+<p><span class="math inline">\(t_k\leq\norm{g_k}_{x_k}^2/\ang{g_k,H_k(g_k)}\)</span>, <span class="math inline">\(1/c_0\leq\norm{g_k}_{x_k}^2/\ang{g_k,H_k(g_k)}\)</span> に注意すると， <span class="math display">\[
+\begin{align*}
+m_k(0)-m_k(s_k^C)
+&amp;=t_k\norm{g_k}_{x_k}^2-\frac12\ang{g_k,H_k(g_k)}t_k^2\\
+&amp;\geq\frac12t_k\norm{g_k}_{x_k}^2\\
+&amp;\geq\frac12\min\left(\frac{\Delta_k}{\norm{g_k}_{x_k}},\frac{1}{c_0}\right)\norm{g_k}_{x_k}^2\\
+&amp;=\frac12\min\left(\Delta_k,\frac{\norm{g_k}_{x_k}}{c_0}\right)\norm{g_k}_{x_k}
+\end{align*}
+\]</span></p>
+<p><span class="math inline">\(\ang{g_k,H_k(g_k)}\leq0\)</span> の場合： <span class="math display">\[
+\begin{align*}
+m_k(0)-m_k(s_k^C)
+&amp;=t_k\norm{g_k}_{x_k}^2-\frac12\ang{g_k,H_k(g_k)}t_k^2\\
+&amp;\geq t_k\norm{g_k}_{x_k}^2\\
+&amp;=\Delta_k\norm{g_k}_{x_k}\\
+&amp;\geq\frac12\min\left(\Delta_k,\frac{\norm{g_k}_{x_k}}{c_0}\right)\norm{g_k}_{x_k}
+\end{align*}
+\]</span></p>
+</div>
 <div id="cnj-A6.4" class="theorem conjecture">
 <p><span class="theorem-title"><strong>Assumption 4 (A 6.4)</strong></span> 定数 <span class="math inline">\(c_3&gt;0\)</span> が存在して， <span class="math inline">\(\norm{\grad f(x_k)}_{x_k}\leq\eps_g\)</span> と <span class="math inline">\(\lambda_{\mathrm{min}}(H_k)&lt;-\eps_H\)</span> を満たすすべての <span class="math inline">\(k\)</span> について， <span class="math display">\[
 m_k(0)-m_k(s_k)\geq c_3\Delta_k^2\eps_H.
@@ -30257,15 +30271,37 @@ m_k(0)-m_k(s_k)\geq c_3\Delta_k^2\eps_H.
 <p><a href="#cnj-A6.4" class="quarto-xref">Assumption 4</a> を満たす <span class="math inline">\(s_k\)</span> として，Eigenstep がとれる（が，実用上はめったに使われないらしい）</p>
 <div id="lem-6.16" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 2 (Lemma 6.16 Eigenstep は <a href="#cnj-A6.4" class="quarto-xref">Assumption 4</a> を満たす)</strong></span> <a href="#cnj-A6.2" class="quarto-xref">Assumption 2</a> を仮定する．<span class="math inline">\(\lambda_{\mathrm{min}}(H_k)&lt;-\eps_H\)</span> ならば，以下を満たす <span class="math inline">\(u_k\in\T_{x_k}\M\)</span> が存在する： <span class="math display">\[
-\norm{u_k}_{x_k}=1,\enspace \ang{\grad f(x_k),u_k}_{x_k}\leq0,\enspace \ang{u_k,H_k(u_k)}_{x_k}&lt;-\eps_H.
+\norm{u_k}_{x_k}=1,\enspace \ang{\grad f(x_k),u_k}_{x_k}\leq0,\enspace \ang{u_k,H_k[u_k]}_{x_k}&lt;-\eps_H.
 \]</span></p>
 <p>さらに，<span class="math inline">\(s_k=\Delta_ku_k\)</span> とすると <a href="#cnj-A6.4" class="quarto-xref">Assumption 4</a> は <span class="math inline">\(c_3=1/2\)</span> で満たされる．</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><span class="math inline">\(\lambda_\mathrm{min}(H_k)\)</span> に対応する固有ベクトルを <span class="math inline">\(v\)</span> とすると，<span class="math inline">\(u_k\)</span> として， <span class="math display">\[
+u_k=
+\begin{cases}
+v,&amp;\ang{g_k,v}_{x_k}\leq0,\\
+-v,&amp;\ang{g_k,v}_{x_k}&gt;0
+\end{cases}
+\]</span> が取れる． <span class="math display">\[
+\begin{align*}
+  m_k(0)-m_k(s_k)&amp;=\underbrace{-\Delta_k\ang{g_k,u_k}_{x_k}}_{\geq0}-\frac12\Delta_k^2\ang{u_k,H_k[u_k]}_{x_k}\\
+    &amp;\geq-\frac12\Delta_k^2\ang{u_k,H_k[u_k]}_{x_k}\\
+    &amp;\geq\frac12\Delta_k^2\eps_H.
+\end{align*}
+\]</span></p>
 </div>
 <div id="cor-6.17" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (Corollary 6.17)</strong></span> <span class="math inline">\(H_k\)</span> は自己随伴な線形写像とする．部分問題の最小解を <span class="math inline">\(s_k^\star\)</span> とする． ある <span class="math inline">\(\alpha\in(0,1]\)</span> が存在して， <span class="math display">\[
 m_k(0)-m_k(s_k)\geq \alpha (m_k(0)-m_k(s_k^\star))
 \]</span> ならば，<a href="#cnj-A6.3" class="quarto-xref">Assumption 3</a> と <a href="#cnj-A6.4" class="quarto-xref">Assumption 4</a> は <span class="math inline">\(c_2=c_3=\alpha/2\)</span> で満たされる．</p>
 <p>とくに，<span class="math inline">\(s_k=s_k^\star\)</span> とすると <a href="#cnj-A6.3" class="quarto-xref">Assumption 3</a> と <a href="#cnj-A6.4" class="quarto-xref">Assumption 4</a> は <span class="math inline">\(c_2=c_3=1/2\)</span> で満たされる．</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><span class="math inline">\(s_k&#39;\)</span> を Cauchy 点あるいは Eigenstep とすると， <span class="math display">\[
+m_k(0)-m_k(s_k)\geq \alpha (m_k(0)-m_k(s_k^\star))
+\geq \alpha (m_k(0)-m_k(s_k&#39;))
+\]</span></p>
+<p>なので，<a href="#lem-6.15" class="quarto-xref">Lemma 1</a>, <a href="#lem-6.16" class="quarto-xref">Lemma 2</a> に帰着できる．</p>
 </div>
 </section>
 <section id="regularity-conditions" class="level1">
@@ -30628,9 +30664,117 @@ Caution
 </section>
 <section id="critical-accumulation-points" class="level1">
 <h1>6.4.5 Critical accumulation points</h1>
+<p>この節では（大雑把には）次を示す： <span class="math inline">\(\eps_g=0\)</span> で <a href="#alg-RTR" class="quarto-xref">alg. 1</a> を回すと，得られる点列は停留点に収束する．</p>
+<div id="cor-6.24" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 2 (Corollary 6.24)</strong></span> <span class="math inline">\(\eps_g=0\)</span> とする．<a href="#cnj-A6.1" class="quarto-xref">Assumption 1</a>, <a href="#cnj-A6.3" class="quarto-xref">Assumption 3</a>, <a href="#cnj-A6.5" class="quarto-xref">Assumption 5</a> を仮定する． <span class="math inline">\(S=\{(x_0,s_0),(x_1,s_1),\dots\}\)</span> を <a href="#alg-RTR" class="quarto-xref">alg. 1</a> が生成する点列として，<span class="math inline">\(S\)</span> に対して，<a href="#cnj-A6.6" class="quarto-xref">Assumption 6</a> を仮定する．このとき， <span class="math display">\[
+\liminf_{k\to\infty}\norm{\grad f(x_k)}_{x_k}=0.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>示すこと：任意の <span class="math inline">\(\eps&gt;0\)</span> と <span class="math inline">\(K\in\{0,1,2,\dots\}\)</span> に対して，ある <span class="math inline">\(k\geq K\)</span> が存在して， <span class="math display">\[
+\norm{\grad f(x_k)}_{x_k}\leq\eps.
+\]</span></p>
+<ol type="1">
+<li>初期点を <span class="math inline">\(x_K\)</span>，初期半径を <span class="math inline">\(\Delta_K\)</span> として <a href="#alg-RTR" class="quarto-xref">alg. 1</a> を <span class="math inline">\(\eps_{g}=\eps\)</span> で実行する．<span class="math inline">\(\eps_{g}\)</span> は停止条件にのみ影響するので，得られる点列は <span class="math inline">\(\{(x_K,s_K),(x_{K+1},s_{K+1}),\dots\}\)</span>.</li>
+<li>いま，<a href="#thm-6.20" class="quarto-xref">Theorem 2</a> の仮定が満たされているので，<a href="#alg-RTR" class="quarto-xref">alg. 1</a> は有限回で停止する．</li>
+<li>つまり，ある <span class="math inline">\(k\geq K\)</span> が存在して，<span class="math inline">\(\norm{\grad f(x_k)}_{x_k}\leq\eps.\)</span></li>
+</ol>
+</div>
+<div id="cnj-A6.8" class="theorem conjecture">
+<p><span class="theorem-title"><strong>Assumption 8 (A 6.8)</strong></span> 与えられた部分集合 <span class="math inline">\(S\subset\T\M\)</span> に対して，ある <span class="math inline">\(L_{gn}&gt;0\)</span> が存在して， <span class="math display">\[
+\left| \norm{\grad f(\Ret_{x}(s))}_{\Ret_{x}(s)} - \norm{\grad f(x)}_{x} \right| \leq L_{gn}\norm{s}_{x},\quad \forall(x,s)\in S.
+\]</span></p>
+</div>
+<ul>
+<li><span class="math inline">\(x\mapsto\norm{\grad f(x)}_x\)</span> の Lipschitz 連続性と <span class="math inline">\(\Ret\)</span> に対する適当な条件があれば <a href="#cnj-A6.8" class="quarto-xref">Assumption 8</a> は満たされる．</li>
+</ul>
+<div id="prp-6.25" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 2 (Proposition 6.25)</strong></span> <span class="math inline">\(\eps_g=0\)</span> とする．<a href="#cnj-A6.1" class="quarto-xref">Assumption 1</a>, <a href="#cnj-A6.3" class="quarto-xref">Assumption 3</a>, <a href="#cnj-A6.5" class="quarto-xref">Assumption 5</a> を仮定する． <span class="math inline">\(S=\{(x_0,s_0),(x_1,s_1),\dots\}\)</span> を <a href="#alg-RTR" class="quarto-xref">alg. 1</a> が生成する点列として，<span class="math inline">\(S\)</span> に対して，<a href="#cnj-A6.6" class="quarto-xref">Assumption 6</a>, <a href="#cnj-A6.8" class="quarto-xref">Assumption 8</a> を仮定する．このとき， <span class="math display">\[
+\lim_{k\to\infty}\norm{\grad f(x_k)}_{x_k}=0.
+\]</span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><span class="math inline">\(\grad f(x_m)\neq0\)</span> を満たす <span class="math inline">\(m\)</span> を任意にとる．</p>
+<p><strong>一段目</strong>：すべての <span class="math inline">\(l\geq m\)</span> について， <span class="math display">\[
+\norm{\grad f(x_{l+1})}_{x_{l+1}}\geq \norm{\grad f(x_m)}_{x_m} - L_{gn}\sum_{m\leq k\leq l,\rho_k&gt;\rho&#39;}\norm{s_k}_{x}.
+\]</span></p>
+<p><span class="math inline">\(\rho_k&gt;\rho&#39;\)</span> なら，<a href="#alg-RTR" class="quarto-xref">alg. 1</a> と <a href="#cnj-A6.8" class="quarto-xref">Assumption 8</a> より， <span class="math display">\[
+\norm{\grad f(x_{k+1})}_{x_{k+1}}-\norm{\grad f(x_k)}_{x_k}\geq-L_{gn}\norm{s_k}_{x_k}.
+\]</span></p>
+<p><span class="math inline">\(\rho_k\leq\rho&#39;\)</span> なら，<a href="#alg-RTR" class="quarto-xref">alg. 1</a> より <span class="math inline">\(x_{k+1}=x_k\)</span> なので， <span class="math display">\[
+\norm{\grad f(x_{k+1})}_{x_{k+1}}-\norm{\grad f(x_k)}_{x_k}=0.
+\]</span></p>
+<p>この不等式の <span class="math inline">\(k=m,m+1,\dots,l\)</span> までの和をとる： <span class="math display">\[
+\norm{\grad f(x_{l+1})}_{x_{l+1}}-\norm{\grad f(x_m)}_{x_m}\geq -L_{gn}\sum_{m\leq k\leq l,\rho_k&gt;\rho&#39;}\norm{s_k}_{x_k}.
+\]</span></p>
+<p><strong>二段目</strong>：<span class="math inline">\(\norm{\grad f(x_{l+1})}_{x_{l+1}}\leq\norm{\grad f(x_m)}_{x_m}/2\)</span> となるような最小の <span class="math inline">\(l\geq m\)</span> をとると， <span class="math display">\[
+-\frac12\norm{\grad f(x_m)}_{x_m}\geq-L_{gn}\sum_{m\leq k\leq l,\rho_k&gt;\rho&#39;}\Delta_{k}.
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>そのような <span class="math inline">\(l\)</span> の存在は <a href="#cor-6.24" class="quarto-xref">Corollary 2</a> が保証する． 証明中では <span class="math inline">\(\eps\coloneqq \norm{\grad f(x_m)}_{x_m}/2,K=m\)</span> が対応する．</p>
+</div>
+</div>
+<p>一段目の結果から， <span class="math display">\[
+\begin{align*}
+-\frac12\norm{\grad f(x_m)}_{x_m}
+&amp;\geq\norm{\grad f(x_{l+1})}_{x_{l+1}}-\norm{\grad f(x_m)}_{x_m}\\
+&amp;\geq-L_{gn}\sum_{m\leq k\leq l,\rho_k&gt;\rho&#39;}\norm{s_k}_{x_k}\\
+&amp;\geq-L_{gn}\sum_{m\leq k\leq l,\rho_k&gt;\rho&#39;}\Delta_{k}.
+\end{align*}
+\]</span></p>
+<p><strong>三段目</strong>：<span class="math inline">\(f(x_k)\)</span> の収束先 <span class="math inline">\(f_{\infty}\)</span> に対して， <span class="math display">\[
+f(x_m)-f_{\infty}\geq\frac{\rho&#39;c_2}{4\max\{L_{gn},c_0\}}\norm{\grad f(x_m)}_{x_m}^2.
+\]</span> 特に，<span class="math inline">\(\lim_{m\to\infty}\norm{\grad f(x_m)}_{x_m}=0.\)</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f_{\infty}\)</span> の存在は <span class="math inline">\(f(x_k)\)</span> の単調減少性と <a href="#cnj-A6.5" class="quarto-xref">Assumption 5</a> から従う．</p>
+</div>
+</div>
+<p>二段目の <span class="math inline">\(l\)</span> をとると，<span class="math inline">\(k=m,\dots,l\)</span> に対して，<span class="math inline">\(\norm{\grad f(x_k)}_{x_k}&gt;\norm{\grad f(x_m)}_{x_m}/2\)</span> である．このことと，<a href="#cnj-A6.3" class="quarto-xref">Assumption 3</a> より， <span class="math display">\[
+\begin{align*}
+f(x_m)-f(x_{l+1})
+&amp;=\sum_{m\leq k\leq l,\rho_k&gt;\rho&#39;}\left( f(x_k)-f(x_{k+1}) \right)\\
+&amp;=\sum_{m\leq k\leq l,\rho_k&gt;\rho&#39;}\rho_k\left( m_k(0)-m_k(s_k) \right)\\
+&amp;\geq\sum_{m\leq k\leq l,\rho_k&gt;\rho&#39;}\rho_kc_2\min\left(\Delta_k,\frac{\norm{\grad f(x_k)}_{x_k}}{c_0}\right)\norm{\grad f(x_k)}_{x_k}\\
+&amp;\geq\sum_{m\leq k\leq l,\rho_k&gt;\rho&#39;}\frac{\rho&#39;c_2}{2}\min\left(\Delta_k,\frac{\norm{\grad f(x_m)}_{x_m}}{2c_0}\right)\norm{\grad f(x_m)}_{x_m}.
+\end{align*}
+\]</span></p>
+<ol type="1">
+<li><p>和をとる範囲にある <span class="math inline">\(k\)</span> が存在して，<span class="math inline">\(\norm{\grad f(x_m)}_{x_m}/(2c_0)\leq\Delta_k\)</span> の場合： <span class="math display">\[
+f(x_m)-f(x_{l+1})\geq\frac{\rho&#39;c_2}{4c_0}\norm{\grad f(x_m)}_{x_m}^2.
+  \]</span></p></li>
+<li><p>和をとる範囲のすべての <span class="math inline">\(k\)</span> に対して <span class="math inline">\(\norm{\grad f(x_m)}_{x_m}/(2c_0)&gt;\Delta_k\)</span> の場合： 二段目の結果から， <span class="math display">\[
+  \begin{align*}
+f(x_m)-f(x_{l+1})&amp;\geq\frac{\rho&#39;c_2}{2}\norm{\grad f(x_m)}_{x_m}\sum_{m\leq k\leq l,\rho_k&gt;\rho&#39;}\Delta_k\\
+&amp;\geq \frac{\rho&#39;c_2}{4L_{gn}}\norm{\grad f(x_m)}_{x_m}^2.
+  \end{align*}
+  \]</span></p></li>
+</ol>
+<p>以上と，<span class="math inline">\(f(x_m)-f_\infty\geq f(x_m)-f(x_{l+1})\)</span> を合わせると， <span class="math display">\[
+f(x_m)-f_{\infty}\geq\frac{\rho&#39;c_2}{4\max\{L_{gn},c_0\}}\norm{\grad f(x_m)}_{x_m}^2.
+\]</span></p>
+</div>
 </section>
 <section id="practical-aspects" class="level1">
 <h1>6.4.6 Practical aspects</h1>
+<p>本文を参照．</p>
 </section>
 
 </main>
