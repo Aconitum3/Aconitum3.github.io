@@ -102,9 +102,15 @@
     "description": "はじめての山形でした．口頭発表とポスター発表をしました．"
   },
   {
+    "start": "2026-03-13",
+    "end": "2026-03-13",
+    "title": "A unified approach for estimation of unnormalized models via Stein operators",
+    "description": "<a href=\"https://arxiv.org/abs/2610.29510\" target=\"_blank\">プレプリント</a>を公開しました．Stein 作用素を自然に誘導するスコアリングルールのクラスを構成しました．スコアマッチングやノイズ対照推定などが含まれます．さらに，Stein 作用素の幾何を用いて，推定量の漸近有効性を統一的に特徴づけました．指導教員の<a href=\"https://sites.google.com/site/kyanostat/\" target=\"_blank\">矢野恵佑先生（統数研）<a/>との共同研究です．"
+  },
+  {
     "start": "2026-10-26",
     "end": "2026-10-29",
     "title": "IBIS2026@ソニックシティ",
-    "description": "ポスター発表を申し込みました．"
+    "description": "ポスター発表を行う予定です．"
   }
 ]

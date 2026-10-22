@@ -14,8 +14,8 @@ next: ""
 
 | Title                                     | Date   | Authors                                                                   | Status    |
 | ----------------------------------------- | ------ | ------------------------------------------------------------------------- | --------- |
+| [A unified approach for estimation of unnormalized models via Stein operators](https://arxiv.org/abs/2610.29510) | 202610 | M. Nagai and [Keisuke Yano](https://sites.google.com/site/kyanostat/home) | submitted |
 | [The geometry of Stein's method of moments:<br>A canonical decomposition via score matching](https://arxiv.org/abs/2603.12843) | 202603 | M. Nagai and [Keisuke Yano](https://sites.google.com/site/kyanostat/home) | submitted |
-
 
 <style>
 table {
