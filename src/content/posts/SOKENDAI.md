@@ -1,6 +1,6 @@
 ---
 title: '総研大 統計科学コースについて'
-pubDate: 2025-12-1
+pubDate: 2026-11-25
 description: ""
 tags: ['bibouroku']
 prev: ""
